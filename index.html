@@ -52,7 +52,6 @@
             
             <!-- Identidade Visual -->
             <a href="#" onclick="switchTab('produtos')" class="flex items-center space-x-3 group">
-                <!-- Se criaste a pasta img, lembra de mudar para img/logo.png -->
                 <img src="EDDAIMPORTS.png" alt="Logo EDDA Imports" class="w-10 h-10 flex-shrink-0 object-contain rounded-full border border-brand-cream/35 transition-transform group-hover:scale-105 duration-300">
                 
                 <div class="text-xl bg-brand-cream/10 p-1.5 rounded-lg border border-brand-cream/20 group-hover:border-brand-cream/50 transition-colors">✨</div>
@@ -109,7 +108,7 @@
             <span id="toast-message" class="font-medium"></span>
         </div>
 
-        <!-- ABA: PRODUTOS (AGORA FORMULÁRIO DE ENCOMENDA GENÉRICO) -->
+        <!-- ABA: PRODUTOS -->
         <section id="tab-produtos" class="tab-content block animate-slide-up">
             <div class="rounded-3xl border border-brand-cream/10 bg-gradient-to-r from-brand-navy to-brand-blue/80 p-6 md:p-12 mb-12 flex flex-col md:flex-row items-center justify-between shadow-2xl relative gap-6">
                 <div class="z-10 w-full md:w-2/3 space-y-4 text-center md:text-left">
@@ -124,7 +123,6 @@
             <div class="max-w-xl mx-auto bg-brand-navy/60 border border-brand-cream/15 p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 backdrop-blur-sm">
                 <h2 class="font-serif text-xl sm:text-2xl font-semibold text-center border-b border-brand-cream/10 pb-4">Selecione o Produto</h2>
                 
-                <!-- 1. Seleção da Categoria Principal -->
                 <div class="space-y-2">
                     <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">1. Escolha a Categoria:</label>
                     <select id="select-category" onchange="updateSubcategories()" class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all cursor-pointer">
@@ -135,21 +133,17 @@
                     </select>
                 </div>
 
-                <!-- 2. Seleção do Tipo de Produto (Aparece dinamicamente) -->
                 <div id="wrapper-subcategory" class="space-y-2 hidden opacity-0 transition-all duration-300">
                     <label id="label-subcategory" class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">2. Tipo de Produto:</label>
                     <select id="select-subcategory" class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all cursor-pointer">
-                        <!-- Injetado dinamicamente via JS -->
                     </select>
                 </div>
 
-                <!-- 3. Campo de Texto Especificando o Modelo -->
                 <div id="wrapper-specification" class="space-y-2 hidden opacity-0 transition-all duration-300">
                     <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">3. Qual modelo específico você gostaria?</label>
                     <input type="text" id="input-specification" placeholder="Ex: iPhone 15 Pro Max 256GB, Bleu de Chanel 100ml..." class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all placeholder:text-brand-cream/30">
                 </div>
 
-                <!-- Botão de Adicionar à Lista -->
                 <div class="pt-2">
                     <button onclick="addCustomItemToList()" class="w-full bg-brand-cream text-brand-blue font-bold py-3.5 rounded-xl hover:bg-brand-darkCream transition-all duration-300 shadow-md">
                         Adicionar à Minha Lista
@@ -183,7 +177,7 @@
             </div>
         </section>
 
-        <!-- ABA: MÉTODOS DE PAGAMENTO (REMOVIDO BOLETO) -->
+        <!-- ABA: MÉTODOS DE PAGAMENTO -->
         <section id="tab-pagamentos" class="tab-content hidden space-y-12">
             <div class="max-w-3xl mx-auto text-center space-y-4">
                 <span class="text-xs uppercase tracking-[0.3em] text-brand-darkCream font-semibold">Transparência</span>
@@ -237,7 +231,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto px-4">
-                <!-- WhatsApp -->
                 <a href="https://api.whatsapp.com/send/?phone=595994379826&text&type=phone_number&app_absent=0" target="_blank" class="bg-gradient-to-br from-green-600/20 to-green-800/10 border border-green-500/25 p-6 rounded-3xl hover:border-green-500/65 transition-all flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-xl font-bold">💬</div>
@@ -247,7 +240,6 @@
                     <span class="text-green-400 text-xs font-semibold tracking-wider uppercase mt-4 flex items-center group-hover:translate-x-1 transition-transform">Iniciar Conversa →</span>
                 </a>
 
-                <!-- Instagram -->
                 <a href="https://www.instagram.com/eddaimports/" target="_blank" class="bg-gradient-to-br from-purple-600/20 to-pink-800/10 border border-purple-500/25 p-6 rounded-3xl hover:border-purple-500/65 transition-all flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center text-xl font-bold">📸</div>
@@ -276,11 +268,33 @@
                 </div>
             </div>
 
-            <!-- Checkout (REMOVIDO BOLETO) -->
-            <div class="border-t border-brand-cream/10 pt-4 space-y-4">
+            <!-- Formulários de Checkout com Verificação de Segurança Otimizada -->
+            <div class="border-t border-brand-cream/10 pt-4 space-y-3.5">
+                
+                <!-- 🔒 NOVOS CAMPOS DE SEGURANÇA REQUISITADOS -->
+                <div class="grid grid-cols-1 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Nome Completo:</label>
+                        <input type="text" id="checkout-name" placeholder="Digite seu nome completo" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2 text-xs text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/20">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider font-semibold text-brand-darkCream mb-1">CPF:</label>
+                            <!-- Máscara de CPF aplicada automaticamente via JS -->
+                            <input type="text" id="checkout-cpf" maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2 text-xs text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/20">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider font-semibold text-brand-darkCream mb-1">E-mail:</label>
+                            <input type="email" id="checkout-email" placeholder="seu@email.com" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2 text-xs text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/20">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demais campos mantidos padrão -->
                 <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Forma de Pagamento Pretendida:</label>
-                    <select id="checkout-payment" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream">
+                    <label class="block text-[10px] uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Forma de Pagamento Pretendida:</label>
+                    <select id="checkout-payment" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2 text-xs text-brand-cream focus:outline-none focus:border-brand-cream cursor-pointer">
                         <option value="Pix">⚡ Pix</option>
                         <option value="Cartão de Crédito">💳 Cartão de Crédito</option>
                         <option value="Cartão de Débito">💳 Cartão de Débito</option>
@@ -288,11 +302,11 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Endereço de Entrega Completo:</label>
-                    <textarea id="checkout-address" rows="3" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/30 resize-none"></textarea>
+                    <label class="block text-[10px] uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Endereço de Entrega Completo:</label>
+                    <textarea id="checkout-address" rows="2" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2 text-xs text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/20 resize-none"></textarea>
                 </div>
 
-                <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-500 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base">
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-500 transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm">
                     <span>Enviar Lista para o WhatsApp</span>
                 </button>
             </div>
@@ -303,7 +317,6 @@
     <!-- RODAPÉ -->
     <footer class="border-t border-brand-cream/10 bg-brand-navy/95 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            
             <div class="flex items-center space-x-3 text-center sm:text-left">
                 <img src="EDDAIMPORTS.png" alt="Logo EDDA" class="w-8 h-8 rounded-full object-contain border border-brand-cream/20">
                 <div class="flex flex-col">

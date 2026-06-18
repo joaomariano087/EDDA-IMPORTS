@@ -6,14 +6,21 @@ const subcategoriesData = {
 
 let cart = [];
 
-// Mapeador de nomes estéticos para o WhatsApp
 const categoryNames = {
     eletronicos: "Eletrônicos",
     perfumes: "Perfumes",
     cosmeticos: "Cosméticos"
 };
 
-// Gerenciador do comportamento dinâmico do formulário
+// Máscara inteligente para formatar o CPF em tempo de digitação (000.000.000-00)
+function maskCPF(input) {
+    let value = input.value.replace(/\D/g, ""); // Remove tudo que não for número
+    if (value.length > 3) value = value.substring(0,3) + '.' + value.substring(3);
+    if (value.length > 7) value = value.substring(0,7) + '.' + value.substring(7);
+    if (value.length > 11) value = value.substring(0,11) + '-' + value.substring(11);
+    input.value = value;
+}
+
 function updateSubcategories() {
     const categorySelect = document.getElementById('select-category');
     const subcategoryWrapper = document.getElementById('wrapper-subcategory');
@@ -24,16 +31,13 @@ function updateSubcategories() {
     const selectedCat = categorySelect.value;
 
     if (!selectedCat) {
-        // Esconde os passos seguintes caso desmarque
         subcategoryWrapper.classList.add('hidden', 'opacity-0');
         specificationWrapper.classList.add('hidden', 'opacity-0');
         return;
     }
 
-    // Configura o label dinamicamente
     subcategoryLabel.textContent = `2. Qual ${categoryNames[selectedCat].toLowerCase()} você gostaria?`;
 
-    // Limpa e popula o select de tipos
     subcategorySelect.innerHTML = `<option value="">-- Selecione o Tipo --</option>`;
     subcategoriesData[selectedCat].forEach(sub => {
         const opt = document.createElement('option');
@@ -42,16 +46,13 @@ function updateSubcategories() {
         subcategorySelect.appendChild(opt);
     });
 
-    // Exibe o passo 2 com transição suave
     subcategoryWrapper.classList.remove('hidden');
     setTimeout(() => subcategoryWrapper.classList.remove('opacity-0'), 50);
 
-    // Mostra o passo 3 da especificação por texto
     specificationWrapper.classList.remove('hidden');
     setTimeout(() => specificationWrapper.classList.remove('opacity-0'), 100);
 }
 
-// Adiciona o item customizado criado à lista de desejos
 function addCustomItemToList() {
     const catSelect = document.getElementById('select-category');
     const subSelect = document.getElementById('select-subcategory');
@@ -66,7 +67,6 @@ function addCustomItemToList() {
         return;
     }
 
-    // Cria um objeto de produto dinâmico único baseado no timestamp
     const customItem = {
         id: Date.now(),
         name: `${subcategory} -> ${specification}`,
@@ -75,7 +75,6 @@ function addCustomItemToList() {
         rawSpec: specification
     };
 
-    // Verifica duplicados exatos na lista atual
     const existing = cart.find(i => i.product.name === customItem.name);
     if (existing) {
         existing.qty += 1;
@@ -85,12 +84,9 @@ function addCustomItemToList() {
 
     updateCartUI();
     showToast("Adicionado à sua lista com sucesso!");
-
-    // Reseta apenas o campo de texto de especificação para facilitar novo envio na mesma subcategoria
     specInput.value = '';
 }
 
-// Alternar abas com animação fluida
 function switchTab(tabId) {
     const contents = document.querySelectorAll('.tab-content');
     contents.forEach(content => {
@@ -193,11 +189,21 @@ function sendWhatsAppOrder() {
         return;
     }
 
+    // Capturando os novos dados de validação de segurança
+    const clientName = document.getElementById('checkout-name').value.trim();
+    const clientCPF = document.getElementById('checkout-cpf').value.trim();
+    const clientEmail = document.getElementById('checkout-email').value.trim();
     const payment = document.getElementById('checkout-payment').value;
     const address = document.getElementById('checkout-address').value.trim();
 
-    if (!address) {
-        alert("Por favor, digite o endereço completo para calcularmos a entrega.");
+    // Verificações de segurança obrigatórias
+    if (!clientName || !clientCPF || !clientEmail || !address) {
+        alert("Por favor, preencha todos os campos de identificação e endereço para realizar seu pedido com segurança.");
+        return;
+    }
+
+    if (clientCPF.length < 14) {
+        alert("Por favor, insira um CPF válido.");
         return;
     }
 
@@ -214,7 +220,14 @@ function sendWhatsAppOrder() {
         groupedItems[cat].push(item);
     });
 
-    let text = `Olá EDDA Imports, gostaria de solicitar uma cotação para os seguintes itens:\n\n`;
+    // Montando o texto estruturado com os dados de validação no topo
+    let text = `Olá EDDA Imports, gostaria de solicitar uma cotação:\n\n`;
+    
+    text += `🔐 *DADOS DE SEGURANÇA DO CLIENTE:*\n`;
+    text += `👤 *Nome:* ${clientName}\n`;
+    text += `🆔 *CPF:* ${clientCPF}\n`;
+    text += `📧 *E-mail:* ${clientEmail}\n\n`;
+    
     text += `📦 *LISTA DE DESEJOS:*\n`;
 
     for (const cat in groupedItems) {
