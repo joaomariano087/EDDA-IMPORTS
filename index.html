@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDDA Imports | Sua Conexão Direta com o Paraguai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#191B4C',
+                            cream: '#EDE1D1',
+                            darkCream: '#DCC8B0',
+                            navy: '#0F1030',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(15px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-brand-blue text-brand-cream font-sans min-h-screen flex flex-col bg-pattern opacity-0 animate-fade-in">
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="border-b border-brand-cream/15 bg-brand-navy/90 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Identidade Visual -->
+            <a href="#" onclick="switchTab('produtos')" class="flex items-center space-x-3 group">
+                <!-- Se criaste a pasta img, lembra de mudar para img/logo.png -->
+                <img src="EDDAIMPORTS.png" alt="Logo EDDA Imports" class="w-10 h-10 flex-shrink-0 object-contain rounded-full border border-brand-cream/35 transition-transform group-hover:scale-105 duration-300">
+                
+                <div class="text-xl bg-brand-cream/10 p-1.5 rounded-lg border border-brand-cream/20 group-hover:border-brand-cream/50 transition-colors">✨</div>
+                
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-wider uppercase">Edda Imports</span>
+                    <span class="text-[9px] tracking-[0.2em] text-brand-darkCream uppercase -mt-1">Sua Conexão Direta com o Paraguai!</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex space-x-6 lg:space-x-8 text-sm font-medium">
+                <button onclick="switchTab('produtos')" id="nav-produtos" class="nav-btn text-brand-cream hover:text-brand-darkCream transition-colors pb-1 border-b-2 border-brand-cream">Encomendar</button>
+                <button onclick="switchTab('sobre')" id="nav-sobre" class="nav-btn text-brand-cream/70 hover:text-brand-cream transition-colors pb-1 border-b-2 border-transparent">Sobre Nós</button>
+                <button onclick="switchTab('pagamentos')" id="nav-pagamentos" class="nav-btn text-brand-cream/70 hover:text-brand-cream transition-colors pb-1 border-b-2 border-transparent">Pagamento</button>
+                <button onclick="switchTab('envio')" id="nav-envio" class="nav-btn text-brand-cream/70 hover:text-brand-cream transition-colors pb-1 border-b-2 border-transparent">Envio E Frete</button>
+                <button onclick="switchTab('faq')" id="nav-faq" class="nav-btn text-brand-cream/70 hover:text-brand-cream transition-colors pb-1 border-b-2 border-transparent">Dúvidas</button>
+                <button onclick="switchTab('redes')" id="nav-redes" class="nav-btn text-brand-cream/70 hover:text-brand-cream transition-colors pb-1 border-b-2 border-transparent">Contato</button>
+            </nav>
+
+            <!-- Ações Direitas -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full border border-brand-cream/20 hover:border-brand-cream/60 transition-all text-brand-cream">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-cream text-brand-blue font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300">0</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-brand-cream hover:bg-brand-navy/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-20 bg-brand-navy border-b border-brand-cream/15 z-40 px-4 py-4 space-y-2 shadow-2xl">
+        <button onclick="switchTab('produtos'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Encomendar</button>
+        <button onclick="switchTab('sobre'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Sobre Nós</button>
+        <button onclick="switchTab('pagamentos'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Pagamentos</button>
+        <button onclick="switchTab('envio'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Envio E Frete</button>
+        <button onclick="switchTab('faq'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Dúvidas Frequentes</button>
+        <button onclick="switchTab('redes'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-brand-blue transition-colors">Contato</button>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Sistema Notificação Toast -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 bg-brand-cream text-brand-blue px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center space-x-3 pointer-events-none">
+            <span id="toast-message" class="font-medium"></span>
+        </div>
+
+        <!-- ABA: PRODUTOS (AGORA FORMULÁRIO DE ENCOMENDA GENÉRICO) -->
+        <section id="tab-produtos" class="tab-content block animate-slide-up">
+            <div class="rounded-3xl border border-brand-cream/10 bg-gradient-to-r from-brand-navy to-brand-blue/80 p-6 md:p-12 mb-12 flex flex-col md:flex-row items-center justify-between shadow-2xl relative gap-6">
+                <div class="z-10 w-full md:w-2/3 space-y-4 text-center md:text-left">
+                    <span class="text-xs uppercase tracking-[0.3em] text-brand-darkCream font-semibold">EDDA IMPORTS • PERSONALIZADO</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl md:text-5xl font-bold leading-tight">Faça sua Encomenda Personalizada</h1>
+                    <p class="text-brand-cream/80 text-xs sm:text-sm md:text-base max-w-lg mx-auto md:mx-0">Escolha a categoria, especifique o modelo desejado e monte sua lista de desejos para cotação direta.</p>
+                </div>
+                <div class="hidden md:block text-brand-cream/5 font-serif text-[12rem] absolute -right-4 -bottom-16 select-none pointer-events-none font-bold">ED</div>
+            </div>
+
+            <!-- CARD CENTRALIZADO DO FORMULÁRIO DE SELEÇÃO -->
+            <div class="max-w-xl mx-auto bg-brand-navy/60 border border-brand-cream/15 p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 backdrop-blur-sm">
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-center border-b border-brand-cream/10 pb-4">Selecione o Produto</h2>
+                
+                <!-- 1. Seleção da Categoria Principal -->
+                <div class="space-y-2">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">1. Escolha a Categoria:</label>
+                    <select id="select-category" onchange="updateSubcategories()" class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all cursor-pointer">
+                        <option value="">-- Selecione uma Categoria --</option>
+                        <option value="eletronicos">Eletrônicos</option>
+                        <option value="perfumes">Perfumes</option>
+                        <option value="cosmeticos">Cosméticos</option>
+                    </select>
+                </div>
+
+                <!-- 2. Seleção do Tipo de Produto (Aparece dinamicamente) -->
+                <div id="wrapper-subcategory" class="space-y-2 hidden opacity-0 transition-all duration-300">
+                    <label id="label-subcategory" class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">2. Tipo de Produto:</label>
+                    <select id="select-subcategory" class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all cursor-pointer">
+                        <!-- Injetado dinamicamente via JS -->
+                    </select>
+                </div>
+
+                <!-- 3. Campo de Texto Especificando o Modelo -->
+                <div id="wrapper-specification" class="space-y-2 hidden opacity-0 transition-all duration-300">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream">3. Qual modelo específico você gostaria?</label>
+                    <input type="text" id="input-specification" placeholder="Ex: iPhone 15 Pro Max 256GB, Bleu de Chanel 100ml..." class="w-full bg-brand-blue border border-brand-cream/20 rounded-xl p-3.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream/70 transition-all placeholder:text-brand-cream/30">
+                </div>
+
+                <!-- Botão de Adicionar à Lista -->
+                <div class="pt-2">
+                    <button onclick="addCustomItemToList()" class="w-full bg-brand-cream text-brand-blue font-bold py-3.5 rounded-xl hover:bg-brand-darkCream transition-all duration-300 shadow-md">
+                        Adicionar à Minha Lista
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: SOBRE NÓS -->
+        <section id="tab-sobre" class="tab-content hidden space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="text-xs uppercase tracking-[0.3em] text-brand-darkCream font-semibold">Quem Somos</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold">Nossa História & Valores</h2>
+                <div class="w-16 h-[1px] bg-brand-cream mx-auto mt-2"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 text-brand-cream/90 text-sm leading-relaxed">
+                    <p>Fundada com o firme propósito de ligar o mercado premium internacional diretamente ao consumidor final, a **EDDA Imports** destaca-se pelo rigor absoluto na autenticidade e seleção de cada item.</p>
+                    <p>Trabalhamos de forma transparente para aproximar produtos de desejo mundial, com segurança, rastreabilidade e embalagem protetora reforçada.</p>
+                </div>
+                <div class="bg-brand-navy/60 border border-brand-cream/15 rounded-3xl p-6 space-y-4">
+                    <div>
+                        <span class="text-3xl font-serif text-brand-darkCream">100%</span>
+                        <p class="text-xs font-semibold uppercase text-brand-cream">Produtos Genuínos</p>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-serif text-brand-darkCream">Direto do Polo</span>
+                        <p class="text-xs font-semibold uppercase text-brand-cream">Logística Estratégica em Ciudad del Este</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: MÉTODOS DE PAGAMENTO (REMOVIDO BOLETO) -->
+        <section id="tab-pagamentos" class="tab-content hidden space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="text-xs uppercase tracking-[0.3em] text-brand-darkCream font-semibold">Transparência</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold">Meios de Pagamento Suportados</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <div class="bg-brand-navy/50 border border-brand-cream/10 rounded-2xl p-6 text-center space-y-2 hover:border-brand-cream/30 transition-all">
+                    <div class="text-xl">⚡</div>
+                    <h3 class="font-serif text-lg font-semibold">Pix</h3>
+                    <p class="text-brand-cream/70 text-xs">Aprovação imediata do pedido para aceleração do empacotamento.</p>
+                </div>
+                <div class="bg-brand-navy/50 border border-brand-cream/10 rounded-2xl p-6 text-center space-y-2 hover:border-brand-cream/30 transition-all">
+                    <div class="text-xl">💳</div>
+                    <h3 class="font-serif text-lg font-semibold">Cartão de Crédito/Débito</h3>
+                    <p class="text-brand-cream/70 text-xs">Flexibilidade total e parcelamento seguro em parcelas acordadas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: ENVIO & FRETE -->
+        <section id="tab-envio" class="tab-content hidden space-y-6">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold">Logística Segura E Despacho</h2>
+                <p class="text-brand-cream/70 text-xs sm:text-sm max-w-xl mx-auto">Após a consolidação dos dados do seu carrinho, enviamos as caixas seladas com seguro de carga para todo o território nacional.</p>
+            </div>
+        </section>
+
+        <!-- ABA: FAQ -->
+        <section id="tab-faq" class="tab-content hidden space-y-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold">Dúvidas Frequentes (FAQ)</h2>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-4 px-2">
+                <div class="border border-brand-cream/15 rounded-xl bg-brand-navy/30 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full text-left p-4 font-semibold flex justify-between items-center hover:bg-brand-navy/50 text-sm sm:text-base">
+                        <span>Como funciona este sistema de encomendas?</span>
+                        <span id="faq-icon-1">+</span>
+                    </button>
+                    <div id="faq-ans-1" class="hidden p-4 border-t border-brand-cream/10 bg-brand-blue/40 text-brand-cream/80 text-xs sm:text-sm">
+                        Como trabalhamos sob demanda direto do Paraguai, você escolhe a categoria geral e nos diz o modelo exato que quer. Adicione os itens à sua lista, informe os detalhes de envio e envie para o nosso WhatsApp. Nós checaremos a cotação exata do dia para você!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: REDES SOCIAIS -->
+        <section id="tab-redes" class="tab-content hidden space-y-12">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="text-xs uppercase tracking-[0.3em] text-brand-darkCream font-semibold">Atendimento e Comunidade</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold">Nossos Canais Oficiais</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto px-4">
+                <!-- WhatsApp -->
+                <a href="https://api.whatsapp.com/send/?phone=595994379826&text&type=phone_number&app_absent=0" target="_blank" class="bg-gradient-to-br from-green-600/20 to-green-800/10 border border-green-500/25 p-6 rounded-3xl hover:border-green-500/65 transition-all flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-xl font-bold">💬</div>
+                        <h3 class="font-serif text-xl font-semibold">Central WhatsApp</h3>
+                        <p class="text-brand-cream/80 text-xs leading-relaxed">Fale direto com o nosso atendimento para cotações em lote e suporte humanizado.</p>
+                    </div>
+                    <span class="text-green-400 text-xs font-semibold tracking-wider uppercase mt-4 flex items-center group-hover:translate-x-1 transition-transform">Iniciar Conversa →</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/eddaimports/" target="_blank" class="bg-gradient-to-br from-purple-600/20 to-pink-800/10 border border-purple-500/25 p-6 rounded-3xl hover:border-purple-500/65 transition-all flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center text-xl font-bold">📸</div>
+                        <h3 class="font-serif text-xl font-semibold">Siga no Instagram</h3>
+                        <p class="text-brand-cream/80 text-xs leading-relaxed">Acompanhe as novidades e unboxings de entregas nos nossos stories diários.</p>
+                    </div>
+                    <span class="text-purple-400 text-xs font-semibold tracking-wider uppercase mt-4 flex items-center group-hover:translate-x-1 transition-transform">Ver @eddaimports →</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CARRINHO / DRAWER LATERAL -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+        <div class="fixed right-0 top-0 bottom-0 max-w-md w-full bg-brand-navy border-l border-brand-cream/15 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+            
+            <div>
+                <div class="flex justify-between items-center border-b border-brand-cream/10 pb-4 mb-4">
+                    <h3 class="font-serif text-xl font-bold">Sua Lista de Pedido</h3>
+                    <button onclick="toggleCart()" class="text-brand-cream/60 hover:text-brand-cream text-sm uppercase tracking-wider">Fechar ✕</button>
+                </div>
+
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Dinâmico -->
+                </div>
+            </div>
+
+            <!-- Checkout (REMOVIDO BOLETO) -->
+            <div class="border-t border-brand-cream/10 pt-4 space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Forma de Pagamento Pretendida:</label>
+                    <select id="checkout-payment" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream">
+                        <option value="Pix">⚡ Pix</option>
+                        <option value="Cartão de Crédito">💳 Cartão de Crédito</option>
+                        <option value="Cartão de Débito">💳 Cartão de Débito</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-brand-darkCream mb-1">Endereço de Entrega Completo:</label>
+                    <textarea id="checkout-address" rows="3" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP" class="w-full bg-brand-blue border border-brand-cream/20 rounded-lg p-2.5 text-sm text-brand-cream focus:outline-none focus:border-brand-cream placeholder:text-brand-cream/30 resize-none"></textarea>
+                </div>
+
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-500 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span>Enviar Lista para o WhatsApp</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="border-t border-brand-cream/10 bg-brand-navy/95 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center space-x-3 text-center sm:text-left">
+                <img src="EDDAIMPORTS.png" alt="Logo EDDA" class="w-8 h-8 rounded-full object-contain border border-brand-cream/20">
+                <div class="flex flex-col">
+                    <span class="font-serif text-sm font-bold tracking-wider uppercase">EDDA Imports</span>
+                    <span class="text-[9px] text-brand-cream/50">Sua vitrine direta de importados de luxo</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4 text-xs">
+                <a href="https://www.instagram.com/eddaimports/" target="_blank" class="hover:text-brand-darkCream transition-colors">Instagram</a>
+                <span class="text-brand-cream/20">|</span>
+                <a href="https://api.whatsapp.com/send/?phone=595994379826" target="_blank" class="hover:text-brand-darkCream transition-colors">WhatsApp</a>
+            </div>
+
+            <div class="text-[11px] text-brand-cream/60 text-center sm:text-right space-y-1">
+                <p>📍 Av. San Blas, Ciudad del Este - Paraguai</p>
+                <p>📩 Suporte: contato@eddaimports.com</p>
+            </div>
+        </div>
+
+        <div class="border-t border-brand-cream/5 bg-brand-navy py-3 text-center text-[10px] text-brand-cream/40 px-4">
+            &copy; 2026 EDDA IMPORTS. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

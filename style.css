@@ -1,0 +1,27 @@
+/* Custom smooth scrolling and premium scrollbar */
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0F1030;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #EDE1D1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #DCC8B0;
+}
+
+.bg-pattern {
+    background-color: #191B4C;
+    background-image: radial-gradient(rgba(237, 225, 209, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+}
